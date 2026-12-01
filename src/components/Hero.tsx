@@ -21,7 +21,7 @@ import {
 const IMG_HERO_RED = HERO.image;
 
 /** Horizontal position (0..1) of the subject inside the 16:9 hero image. */
-const SUBJECT_X = 0.69;
+const SUBJECT_X = 0.84;
 
 /* ───────────────────────── Reveal-on-scroll for the hero copy ───────────────────────── */
 function useRevealOnScroll(rootRef: React.RefObject<HTMLElement>, selector: string) {
@@ -113,7 +113,7 @@ export const Hero: React.FC = () => {
   useEffect(() => setWebgl(hasWebGL()), []);
 
   useEffect(() => {
-    const mq = window.matchMedia('(max-width: 767px)');
+    const mq = window.matchMedia('(max-width: 767px), (max-width: 1099px) and (orientation: portrait)');
     const update = () => setMobile(mq.matches);
     update();
     mq.addEventListener('change', update);
@@ -604,12 +604,12 @@ export const Hero: React.FC = () => {
               : { transformOrigin: '50% 50%' }
           }
         >
-          <div className="pl-[6%] pr-6 max-w-[min(44rem,92%)] max-md:max-w-full max-md:pl-3 max-md:pr-3 max-md:pb-1 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/55 max-md:to-transparent max-md:pt-4">
+          <div className="pl-[6%] pr-6 max-w-[min(44rem,92%)] lg:max-w-[min(44rem,62%)] max-md:max-w-full max-md:pl-3 max-md:pr-3 max-md:pb-1 max-md:w-full max-md:rounded-3xl max-md:bg-gradient-to-t max-md:from-[#050507]/90 max-md:via-[#050507]/55 max-md:to-transparent max-md:pt-4">
             <div data-hero-copy className="flex flex-col gap-2 sm:gap-3.5">
               <span className="text-[#ff2a3b] font-bold uppercase text-[11px] sm:text-xs md:text-sm tracking-[0.25em]">
                 {HERO.eyebrow}
               </span>
-              <h1 className="text-white text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black tracking-tight leading-[0.88] uppercase drop-shadow-md">
+              <h1 className="text-white text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tight leading-[0.88] uppercase whitespace-pre-line drop-shadow-md">
                 {HERO.headline}
               </h1>
               <div className="flex items-center gap-2 sm:gap-3 text-white font-extrabold text-sm sm:text-base md:text-lg lg:text-xl uppercase tracking-wider mt-0.5">

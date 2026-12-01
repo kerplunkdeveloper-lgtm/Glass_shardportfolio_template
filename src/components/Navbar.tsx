@@ -21,7 +21,7 @@ export const Navbar: React.FC = () => {
       >
         <a
           href="/"
-          className="text-white text-2xl font-black tracking-tight uppercase group flex items-center"
+          className="text-white text-lg sm:text-2xl font-black tracking-tight uppercase group flex items-center whitespace-nowrap"
         >
           <span className="text-red-600 drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]">
             {SITE.name.charAt(0)}
@@ -31,8 +31,8 @@ export const Navbar: React.FC = () => {
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          {['Projects', 'About', 'Services', 'Skills', 'Contact'].map((item) => (
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {['Projects', 'About', 'Experience', 'Skills', 'Contact'].map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}

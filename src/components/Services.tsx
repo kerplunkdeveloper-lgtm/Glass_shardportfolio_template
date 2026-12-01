@@ -50,7 +50,7 @@ export const Services: React.FC = () => {
         <h2
           className="text-3xl md:text-5xl font-black tracking-tight uppercase text-white"
         >
-          SERVICES &amp; PRICING.
+          SERVICES.
         </h2>
         <div className="w-12 h-1 bg-[#a31515] mt-2 rounded-full" />
       </div>
@@ -111,9 +111,6 @@ export const Services: React.FC = () => {
         })}
       </ul>
 
-      <p className="mt-8 w-full max-w-4xl text-center text-[11px] md:text-xs text-gray-500 leading-relaxed z-10">
-        *Final pricing depends on features, complexity, timeline and project scope.
-      </p>
     </section>
   );
 };
