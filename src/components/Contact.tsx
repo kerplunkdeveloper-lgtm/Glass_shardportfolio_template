@@ -36,7 +36,7 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     setSubmitted(true);
     // Open user's mail client with the message pre-filled
-    const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(`Project Inquiry from ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(`Portfolio inquiry from ${formData.name}`)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
     window.location.href = mailto;
     setTimeout(() => {
       setSubmitted(false);
@@ -80,7 +80,7 @@ export const Contact: React.FC = () => {
           </span>
           <span className="flex min-w-0 flex-col">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">WhatsApp</span>
-            <span className="text-base sm:text-lg md:text-xl font-extrabold text-gray-100">{SITE.phone}</span>
+            <span className="text-base sm:text-lg md:text-xl font-extrabold text-gray-100">{SITE.phoneDisplay}</span>
           </span>
           <span className="whatsapp-cta ml-auto hidden shrink-0 text-xs font-bold uppercase tracking-wider sm:block">Chat now →</span>
         </a>
@@ -93,7 +93,7 @@ export const Contact: React.FC = () => {
           </span>
           <span className="flex min-w-0 flex-col">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Call</span>
-            <span className="text-base sm:text-lg md:text-xl font-extrabold text-gray-100">{SITE.phone}</span>
+            <span className="text-base sm:text-lg md:text-xl font-extrabold text-gray-100">{SITE.phoneDisplay}</span>
           </span>
         </a>
         <div className="red-halo" style={{ inset: '-14% -10%' }} aria-hidden="true" />
@@ -130,7 +130,7 @@ export const Contact: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs font-mono uppercase tracking-wider text-emerald-400">Open To New Projects</span>
+                <span className="text-xs font-mono uppercase tracking-wider text-emerald-400">Open To Collaboration</span>
               </div>
             </div>
 
@@ -166,14 +166,14 @@ export const Contact: React.FC = () => {
 
             <div className="flex flex-col gap-2.5">
               <label className="text-sm md:text-base font-bold uppercase tracking-wider text-gray-400">
-                Message &amp; Project Scope
+                Message
               </label>
               <textarea
                 required
                 rows={6}
                 value={formData.message}
                 onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
-                placeholder="Tell me about your idea, timeline and what you need built..."
+                placeholder="Tell me about the role or project and what you need..."
                 className="w-full px-6 py-5 glass-input rounded-3xl text-lg md:text-xl font-medium text-gray-100 placeholder:text-gray-500 focus:outline-none transition-all resize-none"
               />
             </div>

@@ -60,10 +60,16 @@ export const clampOffset = (v: number, size: number) => {
 
 /** Where the glass plate sits inside the hero section (CSS px). */
 export function plateLayout(w: number, h: number) {
-  const mobile = w < 768;
+  // phones, and tablets held upright, get the stacked layout (photo on top, text underneath)
+  const mobile = w < 768 || (w < 1100 && h > w);
   const left = mobile ? Math.min(Math.max(w * 0.05, 16), 22) : w * 0.055;
   const top = Math.max(h * 0.085, mobile ? 84 : 96);
-  const height = mobile ? h * 0.5 : h - top - h * 0.085;
+  let height = h - top - h * 0.085;
+  if (mobile) {
+    // leave enough room under the photo for the text block (px), so it never climbs over the picture
+    const copyNeeds = w >= 768 ? 410 : 325;
+    height = Math.max(Math.min(h * 0.5, h - top - 16 - h * 0.03 - copyNeeds), 190);
+  }
   return { left, top, width: w - left * 2, height, mobile };
 }
 

@@ -34,8 +34,14 @@ export const SoftwareStrip: React.FC = () => (
             {tool.path ? (
               <path d={tool.path} />
             ) : (
-              <text x="12" y="17" textAnchor="middle" fontSize="16" fontWeight="800">
-                {tool.label.charAt(0).toUpperCase()}
+              <text
+                x="12"
+                y={tool.label.length <= 3 ? 15.5 : 17}
+                textAnchor="middle"
+                fontSize={tool.label.length <= 3 ? 10 : 16}
+                fontWeight="800"
+              >
+                {tool.label.length <= 3 ? tool.label.toUpperCase() : tool.label.charAt(0).toUpperCase()}
               </text>
             )}
           </svg>
